@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="project_page">
+    <a class="download_imgs" href="hazem_portfolio_contact_updated.html#my_work">back</a>
+    <h1 id="title"></h1>
+    <div class="gallery" id="gallery"></div>
+    <p id="empty" hidden>No screenshots yet.</p>
+  </main>
+  <script>
+    const projects = {
+      product_manager_pro: "product manager pro",
+      product_manager: "product manager",
+      multi_step: "multi step form",
+      desser: "dessert menu",
+    };
+    const id = new URLSearchParams(location.search).get("p");
+    const gallery = document.getElementById("gallery");
+    document.getElementById("title").textContent = projects[id] || "project not found";
+
+    // loads 1.png, 2.png, ... until a number is missing
+    function addImage(n) {
+      const img = new Image();
+      img.alt = projects[id] + " screenshot " + n;
+      img.onload = () => { gallery.append(img); addImage(n + 1); };
+      img.onerror = () => { if (n === 1) document.getElementById("empty").hidden = false; };
+      img.src = `images/${id}/${n}.png`;
+    }
+    if (projects[id]) addImage(1);
+  </script>
+</body>
+</html>
